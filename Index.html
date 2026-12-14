@@ -1,0 +1,2723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>CaddiePro — Golf Yardage &amp; 6-Shot Wedge Matrix</title>
+  <style>
+    :root {
+      --bg-canvas: #000000;
+      --bg-surface: #111418;
+      --bg-elevated: #161B22;
+      --bg-input: #0D1117;
+      --border-subtle: #262E3A;
+      --border-strong: #334155;
+      --emerald: #10B981;
+      --emerald-mid: #059669;
+      --emerald-deep: #065F46;
+      --emerald-light: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.38);
+      --gold: #FBBF24;
+      --gold-dark: #FCD34D;
+      --gold-light: rgba(245, 158, 11, 0.16);
+      --gold-border: rgba(245, 158, 11, 0.40);
+      --sky-dark: #38BDF8;
+      --sky-light: rgba(56, 189, 248, 0.15);
+      --sky-border: rgba(56, 189, 248, 0.36);
+      --purple-dark: #C084FC;
+      --purple-light: rgba(192, 132, 252, 0.15);
+      --purple-border: rgba(192, 132, 252, 0.36);
+      --rose-dark: #FB7185;
+      --rose-light: rgba(244, 63, 94, 0.16);
+      --rose-border: rgba(244, 63, 94, 0.38);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+      color-scheme: dark;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       NON-OVERLAPPING RESPONSIVE TOP HEADER (DARK GLASS)
+       ===================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(10, 13, 16, 0.94);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 14px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10B981 0%, #065F46 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 12px rgba(16, 185, 129, 0.30);
+    }
+
+    .brand-text {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: #34D399;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-weather-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      user-select: none;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      flex: 1 1 0%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-btn.active {
+      background-color: var(--emerald-mid);
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.28);
+    }
+
+    .nav-count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background-color: rgba(255, 255, 255, 0.08);
+      color: inherit;
+    }
+
+    .nav-btn.active .nav-count-badge {
+      background-color: rgba(0, 0, 0, 0.28);
+      color: #FFFFFF;
+    }
+
+    @media (min-width: 601px) {
+      .app-header {
+        padding: 12px 16px;
+      }
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .header-top-row {
+        flex: 1 1 auto;
+        width: auto;
+      }
+      .nav-tabs {
+        width: auto;
+        flex-shrink: 0;
+      }
+      .nav-btn {
+        flex: 0 0 auto;
+        padding: 7px 15px;
+      }
+    }
+
+    /* =====================================================================
+       LAYOUT & CARDS
+       ===================================================================== */
+    .app-container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 14px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .view-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .card.primary-rec {
+      background: linear-gradient(145deg, #07261A 0%, #0D3827 100%);
+      border: 2px solid var(--emerald);
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.16);
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .eyebrow.emerald {
+      color: #34D399;
+    }
+
+    .text-link-btn {
+      background: none;
+      border: none;
+      color: #34D399;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 7px;
+      border-radius: 6px;
+    }
+
+    .text-link-btn:hover {
+      background-color: var(--emerald-light);
+    }
+
+    .chip-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background-color: var(--emerald-light);
+      border: 1px solid var(--emerald-border);
+      color: #34D399;
+      white-space: nowrap;
+    }
+
+    .chip-pill.neutral {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       TARGET PIN YARDAGE INPUT & SLIDER
+       ===================================================================== */
+    .yardage-hero {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+      margin: 4px 0 12px;
+    }
+
+    .yardage-input {
+      width: 148px;
+      background-color: var(--bg-input);
+      border: 2px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 8px 10px;
+      font-size: 44px;
+      font-weight: 900;
+      text-align: center;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      outline: none;
+    }
+
+    .yardage-input:focus {
+      border-color: var(--emerald);
+      background-color: #090D12;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+
+    .yardage-unit {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .step-btn {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 6px;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.08s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .step-btn:hover {
+      background-color: #1F2630;
+      border-color: var(--border-strong);
+    }
+
+    .step-btn:active {
+      transform: scale(0.96);
+    }
+
+    .step-btn.plus {
+      background-color: var(--emerald-light);
+      border-color: var(--emerald-border);
+      color: #34D399;
+    }
+
+    .step-btn.plus:hover {
+      background-color: rgba(16, 185, 129, 0.22);
+    }
+
+    .slider-wrap {
+      padding: 2px 2px 0;
+    }
+
+    .yardage-slider {
+      width: 100%;
+      accent-color: var(--emerald);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================================
+       CLUB RECOMMENDATION CARDS
+       ===================================================================== */
+    .rec-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .rec-club-name {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #FFFFFF;
+    }
+
+    .alt-club-name {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .swing-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .swing-badge.full {
+      background-color: var(--emerald-light);
+      border: 1px solid var(--emerald-border);
+      color: #34D399;
+    }
+
+    .swing-badge.partial {
+      background-color: var(--sky-light);
+      border: 1px solid var(--sky-border);
+      color: var(--sky-dark);
+    }
+
+    .swing-badge.half {
+      background-color: var(--purple-light);
+      border: 1px solid var(--purple-border);
+      color: var(--purple-dark);
+    }
+
+    .grip-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .grip-badge.normal {
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .grip-badge.choke {
+      background-color: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-dark);
+    }
+
+    .club-emblem {
+      min-width: 66px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .primary-rec .club-emblem {
+      background-color: var(--emerald-mid);
+      border-color: var(--emerald);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    .emblem-code {
+      display: block;
+      font-size: 19px;
+      font-weight: 900;
+      color: #34D399;
+      line-height: 1.1;
+    }
+
+    .primary-rec .emblem-code {
+      color: #FFFFFF;
+    }
+
+    .emblem-sub {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 3px;
+      letter-spacing: 0.03em;
+    }
+
+    .primary-rec .emblem-sub {
+      color: #D1FAE5;
+    }
+
+    .carry-delta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .carry-readout {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .carry-readout strong {
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .primary-rec .carry-readout strong {
+      color: #34D399;
+    }
+
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .delta-spot {
+      background-color: var(--emerald-light);
+      border: 1px solid var(--emerald-border);
+      color: #34D399;
+    }
+
+    .delta-long {
+      background-color: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-dark);
+    }
+
+    .delta-short {
+      background-color: var(--sky-light);
+      border: 1px solid var(--sky-border);
+      color: var(--sky-dark);
+    }
+
+    /* =====================================================================
+       MY BAG, MATRICES & EDITORS
+       ===================================================================== */
+    .matrix-toggle {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .matrix-wrap {
+      margin-top: 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--bg-input);
+    }
+
+    .matrix-subhead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      background-color: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .matrix-legend span {
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .matrix-table th {
+      padding: 7px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      background-color: #0A0D12;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .matrix-table td {
+      padding: 9px 6px;
+      font-size: 13px;
+      font-weight: 800;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .matrix-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .matrix-row-btn {
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .matrix-row-btn:hover {
+      background-color: var(--emerald-light);
+    }
+
+    .pair-cell {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .val-norm {
+      color: var(--text-primary);
+      font-weight: 900;
+    }
+
+    .val-sep {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .val-choke {
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .stack-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mini-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .form-field, .select-field {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .form-field.center {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .form-field:focus, .select-field:focus {
+      border-color: var(--emerald);
+      background-color: #090D12;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.20);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+    }
+
+    .btn:hover {
+      background-color: #1F2630;
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-emerald {
+      background-color: var(--emerald-mid);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+      font-weight: 900;
+    }
+
+    .btn-emerald:hover {
+      background-color: var(--emerald);
+    }
+
+    .btn-danger {
+      background-color: var(--rose-light);
+      border-color: var(--rose-border);
+      color: var(--rose-dark);
+    }
+
+    .btn-danger.armed {
+      background-color: #E11D48;
+      border-color: #FB7185;
+      color: #FFFFFF;
+    }
+
+    .bag-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bag-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .club-row-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .club-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .club-tag {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: var(--emerald-light);
+      border: 1px solid var(--emerald-border);
+      color: #34D399;
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .club-row-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pill-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .y-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .y-pill.full {
+      background-color: var(--emerald-light);
+      color: #34D399;
+    }
+
+    .y-pill.tq {
+      background-color: var(--sky-light);
+      color: var(--sky-dark);
+    }
+
+    .y-pill.half {
+      background-color: var(--purple-light);
+      color: var(--purple-dark);
+    }
+
+    .club-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .order-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .order-btn {
+      width: 24px;
+      height: 18px;
+      padding: 0;
+      border-radius: 5px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 9px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .order-btn:hover:not(:disabled) {
+      background-color: #1F2630;
+      color: #FFFFFF;
+    }
+
+    .order-btn:disabled {
+      opacity: 0.30;
+      cursor: default;
+    }
+
+    .club-edit-card {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--emerald);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.14);
+    }
+
+    .edit-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .csv-textarea {
+      width: 100%;
+      min-height: 112px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text-primary);
+      resize: vertical;
+    }
+
+    .toast-bar {
+      background-color: #07261A;
+      border: 1px solid var(--emerald);
+      color: #34D399;
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toast-bar.error {
+      background-color: #2A0B14;
+      border-color: var(--rose-border);
+      color: var(--rose-dark);
+    }
+
+    @media (max-width: 460px) {
+      .rec-club-name {
+        font-size: 24px;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Responsive Top Header (Two-Row <=600px, Single-Row >600px) -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <div class="brand-lockup">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 21V4l11 4-11 4" />
+              <ellipse cx="14" cy="20" rx="5" ry="2" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">CaddiePro</h1>
+            <p class="brand-sub">Yardage &amp; 6-Shot Wedge Matrix</p>
+          </div>
+        </div>
+
+        <!-- Static Read-Only Weather Pill -->
+        <div class="header-weather-pill" aria-label="Current Weather 72 degrees Fahrenheit">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="#F59E0B" fill-opacity="0.32" />
+            <line x1="12" y1="2" x2="12" y2="4.5" />
+            <line x1="12" y1="19.5" x2="12" y2="22" />
+            <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+            <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+            <line x1="2" y1="12" x2="4.5" y2="12" />
+            <line x1="19.5" y1="12" x2="22" y2="12" />
+            <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
+            <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+          </svg>
+          <span>72°F</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary Views">
+        <button id="tabLookupBtn" type="button" data-nav-tab="lookup" class="nav-btn active" aria-pressed="true">Caddie</button>
+        <button id="tabBagBtn" type="button" data-nav-tab="bag" class="nav-btn" aria-pressed="false">
+          <span>My Bag</span>
+          <span id="navBagCount" class="nav-count-badge">14</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <!-- Inline Feedback Banner -->
+    <div id="toastBar" class="toast-bar hidden" role="status" aria-live="polite">
+      <span id="toastText"></span>
+      <button id="toastCloseBtn" type="button" data-action="dismiss-toast" style="background:none;border:none;font-weight:900;padding:2px 6px;" aria-label="Dismiss message">✕</button>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 1: CADDIE LOOKUP
+         =================================================================== -->
+    <main id="viewLookup" class="view-section">
+      <!-- Target Pin Yardage Card -->
+      <section class="card" aria-label="Target Pin Yardage">
+        <div class="eyebrow-row">
+          <h2 class="eyebrow">Target Pin Yardage</h2>
+          <button id="quickEditBagLink" type="button" data-nav-tab="bag" class="text-link-btn">Edit Yardages →</button>
+        </div>
+
+        <div class="yardage-hero">
+          <input id="pinYardageInput" type="number" inputmode="numeric" min="20" max="350" value="150" aria-label="Target Pin Yardage in Yards" class="yardage-input" />
+          <span class="yardage-unit">YDS</span>
+        </div>
+
+        <div class="step-grid">
+          <button type="button" class="step-btn" data-step="-5">-5</button>
+          <button type="button" class="step-btn" data-step="-1">-1</button>
+          <button type="button" class="step-btn plus" data-step="1">+1</button>
+          <button type="button" class="step-btn plus" data-step="5">+5</button>
+        </div>
+
+        <div class="slider-wrap">
+          <input id="pinYardageSlider" type="range" min="20" max="350" step="1" value="150" aria-label="Pin Yardage Slider" class="yardage-slider" />
+          <div class="slider-ticks">
+            <span>20y</span>
+            <span>100y</span>
+            <span>185y</span>
+            <span>270y</span>
+            <span>350y</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1) Primary Recommendation Card (Full Swing First) -->
+      <section id="primaryCard" class="card primary-rec" aria-label="Primary Recommendation">
+        <div class="eyebrow-row">
+          <h2 class="eyebrow emerald">Primary &bull; Full Swing First</h2>
+          <span id="primaryMatchTag" class="chip-pill">Full Swing Match</span>
+        </div>
+
+        <div class="rec-top">
+          <div>
+            <h3 id="primaryClubTitle" class="rec-club-name">8 Iron</h3>
+            <div class="badge-row">
+              <span id="primarySwingBadge" class="swing-badge full">FULL SWING</span>
+              <span id="primaryGripBadge" class="grip-badge normal">NORMAL GRIP</span>
+            </div>
+          </div>
+
+          <div class="club-emblem">
+            <span id="primaryEmblemCode" class="emblem-code">8I</span>
+            <span id="primaryEmblemSub" class="emblem-sub">FULL</span>
+          </div>
+        </div>
+
+        <div class="carry-delta-row">
+          <div class="carry-readout">
+            Stock Carry: <strong id="primaryCarryText">154 yds</strong>
+          </div>
+          <span id="primaryDeltaPill" class="delta-pill delta-long">+4 yds long</span>
+        </div>
+      </section>
+
+      <!-- 2) Next Best Option Card -->
+      <section id="secondaryCard" class="card" aria-label="Next Best Option">
+        <div class="eyebrow-row">
+          <h2 class="eyebrow">Next Best Option</h2>
+          <span id="secondaryMatchTag" class="chip-pill neutral">Touch / Finesse Alt</span>
+        </div>
+
+        <div class="rec-top">
+          <div>
+            <h3 id="secondaryClubTitle" class="alt-club-name">7 Iron</h3>
+            <div class="badge-row">
+              <span id="secondarySwingBadge" class="swing-badge partial">3/4 SWING</span>
+              <span id="secondaryGripBadge" class="grip-badge normal">NORMAL GRIP</span>
+            </div>
+          </div>
+
+          <div class="club-emblem">
+            <span id="secondaryEmblemCode" class="emblem-code">7I</span>
+            <span id="secondaryEmblemSub" class="emblem-sub">3/4</span>
+          </div>
+        </div>
+
+        <div class="carry-delta-row">
+          <div class="carry-readout">
+            Stock Carry: <strong id="secondaryCarryText">148 yds</strong>
+          </div>
+          <span id="secondaryDeltaPill" class="delta-pill delta-short">-2 yds short</span>
+        </div>
+      </section>
+
+      <!-- 3) 3rd Option Card -->
+      <section id="tertiaryCard" class="card" aria-label="3rd Option">
+        <div class="eyebrow-row">
+          <h2 class="eyebrow">3rd Option</h2>
+          <span id="tertiaryMatchTag" class="chip-pill neutral">#3 • Full Swing</span>
+        </div>
+
+        <div class="rec-top">
+          <div>
+            <h3 id="tertiaryClubTitle" class="alt-club-name">9 Iron</h3>
+            <div class="badge-row">
+              <span id="tertiarySwingBadge" class="swing-badge full">FULL SWING</span>
+              <span id="tertiaryGripBadge" class="grip-badge normal">NORMAL GRIP</span>
+            </div>
+          </div>
+
+          <div class="club-emblem">
+            <span id="tertiaryEmblemCode" class="emblem-code">9I</span>
+            <span id="tertiaryEmblemSub" class="emblem-sub">FULL</span>
+          </div>
+        </div>
+
+        <div class="carry-delta-row">
+          <div class="carry-readout">
+            Stock Carry: <strong id="tertiaryCarryText">142 yds</strong>
+          </div>
+          <span id="tertiaryDeltaPill" class="delta-pill delta-short">-8 yds short</span>
+        </div>
+      </section>
+
+      <!-- Empty Bag Fallback -->
+      <section id="emptyBagCard" class="card hidden" style="text-align:center;">
+        <h3 style="margin:0 0 6px;font-size:18px;font-weight:900;">Your Golf Bag Is Empty</h3>
+        <p style="margin:0 0 14px;font-size:13px;color:var(--text-muted);">
+          Add clubs or restore the 14-club default bag with the 6-Shot Wedge Matrix.
+        </p>
+        <button id="emptyGoBagBtn" type="button" data-nav-tab="bag" class="btn btn-emerald">Open My Bag &amp; Matrix</button>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         VIEW 2: MY BAG, 6-SHOT WEDGE MATRIX & 3/4 KNOCKDOWN MATRIX
+         =================================================================== -->
+    <main id="viewBag" class="view-section hidden">
+      <!-- Collapsible 6-Shot Wedge Matrix Card -->
+      <section id="wedgeMatrixCard" class="card">
+        <button id="wedgeMatrixToggleBtn" type="button" data-action="toggle-wedge-matrix" class="matrix-toggle" aria-expanded="true">
+          <div>
+            <div style="font-size:15px;font-weight:900;color:var(--text-primary);">
+              6-Shot Wedge Matrix (Normal / Choke Down)
+            </div>
+            <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-top:2px;">
+              Full, 3/4 &amp; 1/2 swings &bull; Tap any row to edit yardages
+            </div>
+          </div>
+          <span id="wedgeMatrixChevron" class="chip-pill">Hide ▲</span>
+        </button>
+
+        <div id="wedgeMatrixWrap" class="matrix-wrap">
+          <div class="matrix-subhead">
+            <span>Wedges: Full &bull; 3/4 &bull; 1/2</span>
+            <span class="matrix-legend">Slate: Normal &bull; <span>Gold: Choke Down (-1.5&quot;)</span></span>
+          </div>
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding-left:10px;">Wedge</th>
+                <th style="text-align:center;">Full<br><span style="font-size:9px;">Norm / Choke</span></th>
+                <th style="text-align:center;">3/4<br><span style="font-size:9px;">Norm / Choke</span></th>
+                <th style="text-align:center;">1/2<br><span style="font-size:9px;">Norm / Choke</span></th>
+              </tr>
+            </thead>
+            <tbody id="wedgeMatrixTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Collapsible 3/4 Knockdown Matrix (3Hy - 9i) Card -->
+      <section id="ironMatrixCard" class="card">
+        <button id="ironMatrixToggleBtn" type="button" data-action="toggle-iron-matrix" class="matrix-toggle" aria-expanded="true">
+          <div>
+            <div style="font-size:15px;font-weight:900;color:var(--text-primary);">
+              3/4 Knockdown Matrix (3Hy – 9i)
+            </div>
+            <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-top:2px;">
+              10:30 finish knockdown carries &bull; Tap any row to edit
+            </div>
+          </div>
+          <span id="ironMatrixChevron" class="chip-pill">Hide ▲</span>
+        </button>
+
+        <div id="ironMatrixWrap" class="matrix-wrap">
+          <div class="matrix-subhead">
+            <span>Hybrids &amp; Irons</span>
+            <span style="color:var(--sky-dark);font-weight:900;">Full vs. 3/4 Knockdown</span>
+          </div>
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding-left:10px;">Club</th>
+                <th style="text-align:center;">Full Swing</th>
+                <th style="text-align:center;">3/4 Knockdown</th>
+              </tr>
+            </thead>
+            <tbody id="ironMatrixTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Add New Club Card -->
+      <section class="card">
+        <div class="eyebrow-row">
+          <h2 class="eyebrow">Add Club to Bag</h2>
+        </div>
+
+        <div class="stack-grid">
+          <div class="grid-2">
+            <div>
+              <label for="addClubName" class="mini-label">Club Name</label>
+              <input id="addClubName" type="text" placeholder="e.g. 52° Wedge" maxlength="24" class="form-field" />
+            </div>
+            <div>
+              <label for="addSwingType" class="mini-label">Swing System</label>
+              <select id="addSwingType" class="select-field">
+                <option value="full">Full Only</option>
+                <option value="iron34">Full + 3/4 (Irons/Hybrids)</option>
+                <option value="wedge">6-Shot Wedge Matrix (Full, 3/4 &amp; 1/2)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="addFullYards" class="mini-label">Full Swing — Normal (Yds)</label>
+              <input id="addFullYards" type="number" inputmode="numeric" min="5" max="450" placeholder="e.g. 120" class="form-field center" />
+            </div>
+            <div style="display:flex;align-items:flex-end;">
+              <button id="addClubSubmitBtn" type="button" data-action="add-club" class="btn btn-emerald" style="width:100%;">+ Add Club</button>
+            </div>
+          </div>
+
+          <!-- Partial 3/4 Input for Irons/Hybrids -->
+          <div id="addPartialOnlyWrap" class="hidden">
+            <label for="addPartialTqYards" class="mini-label">3/4 Knockdown Swing (Yds)</label>
+            <input id="addPartialTqYards" type="number" inputmode="numeric" min="5" max="350" placeholder="Auto ~89%" class="form-field center" />
+          </div>
+
+          <!-- 6-Shot Wedge Matrix Inputs -->
+          <div id="addWedgeMatrixWrap" class="stack-grid hidden">
+            <div class="grid-2">
+              <div>
+                <label for="addFullChokeYards" class="mini-label">Full — Choke Down (Yds)</label>
+                <input id="addFullChokeYards" type="number" inputmode="numeric" min="5" max="350" placeholder="Auto -5y" class="form-field center" />
+              </div>
+              <div>
+                <label for="addWedgeTqYards" class="mini-label">3/4 — Normal Grip (Yds)</label>
+                <input id="addWedgeTqYards" type="number" inputmode="numeric" min="5" max="350" placeholder="Auto ~84%" class="form-field center" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label for="addWedgeTqChokeYards" class="mini-label">3/4 — Choke Down (Yds)</label>
+                <input id="addWedgeTqChokeYards" type="number" inputmode="numeric" min="5" max="350" placeholder="Auto -5y" class="form-field center" />
+              </div>
+              <div>
+                <label for="addHalfYards" class="mini-label">1/2 — Normal Grip (Yds)</label>
+                <input id="addHalfYards" type="number" inputmode="numeric" min="5" max="350" placeholder="Auto ~70%" class="form-field center" />
+              </div>
+            </div>
+            <div>
+              <label for="addHalfChokeYards" class="mini-label">1/2 — Choke Down (Yds)</label>
+              <input id="addHalfChokeYards" type="number" inputmode="numeric" min="5" max="350" placeholder="Auto -5y" class="form-field center" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bag Utility & Excel CSV Toolbar -->
+      <div class="bag-toolbar">
+        <div class="toolbar-group">
+          <button id="sortBagBtn" type="button" data-action="sort-bag" class="btn">Auto-Sort ↓</button>
+          <button id="resetBagBtn" type="button" data-action="reset-bag" class="btn btn-danger">Reset Defaults</button>
+        </div>
+        <div class="toolbar-group">
+          <button id="exportCsvBtn" type="button" data-action="export-csv" class="btn">Export CSV</button>
+          <button id="importCsvBtn" type="button" data-action="import-csv" class="btn">Import CSV</button>
+          <input id="csvFileInput" type="file" accept=".csv,text/csv,text/plain" class="hidden" />
+        </div>
+      </div>
+
+      <!-- Excel CSV Export / Import Drawer -->
+      <section id="csvDrawer" class="card hidden" style="border-color:var(--emerald-border);">
+        <div class="eyebrow-row">
+          <h3 id="csvDrawerTitle" class="eyebrow emerald">Excel CSV (8-Column Format)</h3>
+          <button id="closeCsvDrawerBtn" type="button" data-action="close-csv" class="text-link-btn">Close ✕</button>
+        </div>
+        <p style="margin:0 0 8px;font-size:12px;color:var(--text-muted);font-weight:600;">
+          Columns: Club,Type,Full,FullChoke,ThreeQuarter,ThreeQuarterChoke,Half,HalfChoke
+        </p>
+        <textarea id="csvTextarea" class="csv-textarea" spellcheck="false" aria-label="CSV Data"></textarea>
+        <div class="grid-2" style="margin-top:10px;">
+          <button id="copyCsvBtn" type="button" data-action="copy-csv" class="btn">Copy CSV</button>
+          <button id="applyCsvBtn" type="button" data-action="apply-csv" class="btn btn-emerald">Apply / Import CSV</button>
+        </div>
+      </section>
+
+      <!-- Editable Club List -->
+      <section aria-label="Editable Golf Bag">
+        <div class="eyebrow-row" style="padding:0 2px;">
+          <h2 class="eyebrow">Your Bag (<span id="bagCountLabel">14</span> Clubs)</h2>
+          <span style="font-size:11px;font-weight:700;color:var(--text-muted);">Tap Edit to adjust carry yardages</span>
+        </div>
+        <div id="bagList" class="bag-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. SAFE IN-MEMORY + GUARDED LOCALSTORAGE WRAPPER (100% CLASSIC ES5)
+         ===================================================================== */
+      var STORAGE_KEY = 'caddiepro_bag_state_v8';
+      var LEGACY_KEYS = [
+        'caddiepro_bag_state_v7',
+        'caddiepro_bag_state_v6',
+        'caddiepro_bag_state_v5',
+        'caddiepro_bag_state_v4',
+        'caddiepro_bag_state_v3'
+      ];
+
+      var memoryStore = {};
+
+      function storageGet(key) {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            var val = window.localStorage.getItem(key);
+            if (val !== null) return val;
+          }
+        } catch (e) {
+          // Ignore sandboxed iframe SecurityError
+        }
+        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+      }
+
+      function storageSet(key, value) {
+        var strVal = String(value);
+        memoryStore[key] = strVal;
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem(key, strVal);
+          }
+        } catch (e) {
+          // Ignore sandboxed iframe SecurityError
+        }
+      }
+
+      /* =====================================================================
+         2. DEFAULT 14-CLUB BAG & MEMORY-FIRST APP STATE
+         ===================================================================== */
+      var DEFAULT_CLUBS = [
+        { id: 'c1',  name: 'Driver',         swingType: 'full',   full: 265 },
+        { id: 'c2',  name: '3 Wood',         swingType: 'full',   full: 240 },
+        { id: 'c3',  name: '3 Hybrid',       swingType: 'iron34', full: 218, tq: 195 },
+        { id: 'c4',  name: '4 Iron',         swingType: 'iron34', full: 202, tq: 180 },
+        { id: 'c5',  name: '5 Iron',         swingType: 'iron34', full: 190, tq: 170 },
+        { id: 'c6',  name: '6 Iron',         swingType: 'iron34', full: 178, tq: 159 },
+        { id: 'c7',  name: '7 Iron',         swingType: 'iron34', full: 166, tq: 148 },
+        { id: 'c8',  name: '8 Iron',         swingType: 'iron34', full: 154, tq: 138 },
+        { id: 'c9',  name: '9 Iron',         swingType: 'iron34', full: 142, tq: 127 },
+        { id: 'c10', name: 'Pitching Wedge', swingType: 'wedge',  full: 135, fullChoke: 130, tq: 115, tqChoke: 110, half: 95, halfChoke: 90 },
+        { id: 'c11', name: 'Gap Wedge',      swingType: 'wedge',  full: 120, fullChoke: 115, tq: 100, tqChoke: 95,  half: 82, halfChoke: 77 },
+        { id: 'c12', name: 'Sand Wedge',     swingType: 'wedge',  full: 105, fullChoke: 100, tq: 85,  tqChoke: 80,  half: 68, halfChoke: 63 },
+        { id: 'c13', name: 'Lob Wedge',      swingType: 'wedge',  full: 88,  fullChoke: 83,  tq: 70,  tqChoke: 65,  half: 54, halfChoke: 49 },
+        { id: 'c14', name: 'Putter',         swingType: 'full',   full: 20 }
+      ];
+
+      var appState = {
+        clubs: [],
+        pinYardage: 150,
+        activeTab: 'lookup',
+        editingId: null,
+        wedgeMatrixOpen: true,
+        ironMatrixOpen: true,
+        resetArmed: false,
+        resetTimer: null,
+        toastTimer: null
+      };
+
+      /* =====================================================================
+         3. DOM ELEMENT CACHE
+         ===================================================================== */
+      var dom = {
+        tabLookupBtn: document.getElementById('tabLookupBtn'),
+        tabBagBtn: document.getElementById('tabBagBtn'),
+        navBagCount: document.getElementById('navBagCount'),
+        viewLookup: document.getElementById('viewLookup'),
+        viewBag: document.getElementById('viewBag'),
+
+        toastBar: document.getElementById('toastBar'),
+        toastText: document.getElementById('toastText'),
+
+        pinYardageInput: document.getElementById('pinYardageInput'),
+        pinYardageSlider: document.getElementById('pinYardageSlider'),
+
+        primaryCard: document.getElementById('primaryCard'),
+        primaryMatchTag: document.getElementById('primaryMatchTag'),
+        primaryClubTitle: document.getElementById('primaryClubTitle'),
+        primarySwingBadge: document.getElementById('primarySwingBadge'),
+        primaryGripBadge: document.getElementById('primaryGripBadge'),
+        primaryEmblemCode: document.getElementById('primaryEmblemCode'),
+        primaryEmblemSub: document.getElementById('primaryEmblemSub'),
+        primaryCarryText: document.getElementById('primaryCarryText'),
+        primaryDeltaPill: document.getElementById('primaryDeltaPill'),
+
+        secondaryCard: document.getElementById('secondaryCard'),
+        secondaryMatchTag: document.getElementById('secondaryMatchTag'),
+        secondaryClubTitle: document.getElementById('secondaryClubTitle'),
+        secondarySwingBadge: document.getElementById('secondarySwingBadge'),
+        secondaryGripBadge: document.getElementById('secondaryGripBadge'),
+        secondaryEmblemCode: document.getElementById('secondaryEmblemCode'),
+        secondaryEmblemSub: document.getElementById('secondaryEmblemSub'),
+        secondaryCarryText: document.getElementById('secondaryCarryText'),
+        secondaryDeltaPill: document.getElementById('secondaryDeltaPill'),
+
+        tertiaryCard: document.getElementById('tertiaryCard'),
+        tertiaryMatchTag: document.getElementById('tertiaryMatchTag'),
+        tertiaryClubTitle: document.getElementById('tertiaryClubTitle'),
+        tertiarySwingBadge: document.getElementById('tertiarySwingBadge'),
+        tertiaryGripBadge: document.getElementById('tertiaryGripBadge'),
+        tertiaryEmblemCode: document.getElementById('tertiaryEmblemCode'),
+        tertiaryEmblemSub: document.getElementById('tertiaryEmblemSub'),
+        tertiaryCarryText: document.getElementById('tertiaryCarryText'),
+        tertiaryDeltaPill: document.getElementById('tertiaryDeltaPill'),
+
+        emptyBagCard: document.getElementById('emptyBagCard'),
+
+        wedgeMatrixCard: document.getElementById('wedgeMatrixCard'),
+        wedgeMatrixToggleBtn: document.getElementById('wedgeMatrixToggleBtn'),
+        wedgeMatrixChevron: document.getElementById('wedgeMatrixChevron'),
+        wedgeMatrixWrap: document.getElementById('wedgeMatrixWrap'),
+        wedgeMatrixTableBody: document.getElementById('wedgeMatrixTableBody'),
+
+        ironMatrixCard: document.getElementById('ironMatrixCard'),
+        ironMatrixToggleBtn: document.getElementById('ironMatrixToggleBtn'),
+        ironMatrixChevron: document.getElementById('ironMatrixChevron'),
+        ironMatrixWrap: document.getElementById('ironMatrixWrap'),
+        ironMatrixTableBody: document.getElementById('ironMatrixTableBody'),
+
+        addClubName: document.getElementById('addClubName'),
+        addSwingType: document.getElementById('addSwingType'),
+        addFullYards: document.getElementById('addFullYards'),
+        addPartialOnlyWrap: document.getElementById('addPartialOnlyWrap'),
+        addPartialTqYards: document.getElementById('addPartialTqYards'),
+        addWedgeMatrixWrap: document.getElementById('addWedgeMatrixWrap'),
+        addFullChokeYards: document.getElementById('addFullChokeYards'),
+        addWedgeTqYards: document.getElementById('addWedgeTqYards'),
+        addWedgeTqChokeYards: document.getElementById('addWedgeTqChokeYards'),
+        addHalfYards: document.getElementById('addHalfYards'),
+        addHalfChokeYards: document.getElementById('addHalfChokeYards'),
+
+        resetBagBtn: document.getElementById('resetBagBtn'),
+        csvFileInput: document.getElementById('csvFileInput'),
+        csvDrawer: document.getElementById('csvDrawer'),
+        csvDrawerTitle: document.getElementById('csvDrawerTitle'),
+        csvTextarea: document.getElementById('csvTextarea'),
+
+        bagCountLabel: document.getElementById('bagCountLabel'),
+        bagList: document.getElementById('bagList')
+      };
+
+      /* =====================================================================
+         4. HELPER UTILITIES, NORMALIZATION & PERSISTENCE
+         ===================================================================== */
+      function clampInt(val, min, max, fallback) {
+        var num = parseInt(val, 10);
+        if (isNaN(num)) return fallback;
+        if (num < min) return min;
+        if (num > max) return max;
+        return num;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function findParentWithAttr(el, attrName) {
+        var curr = el;
+        while (curr && curr !== document) {
+          if (curr.getAttribute && curr.getAttribute(attrName) !== null) {
+            return curr;
+          }
+          curr = curr.parentNode;
+        }
+        return null;
+      }
+
+      function findParentWithClass(el, className) {
+        var curr = el;
+        while (curr && curr !== document) {
+          if (curr.classList && curr.classList.contains(className)) {
+            return curr;
+          }
+          curr = curr.parentNode;
+        }
+        return null;
+      }
+
+      function getClubCode(name) {
+        var clean = String(name || '').trim();
+        if (!clean) return 'CLB';
+        var lower = clean.toLowerCase();
+        if (lower.indexOf('driver') !== -1) return 'DR';
+        if (lower.indexOf('putter') !== -1) return 'PT';
+        if (lower.indexOf('pitching') !== -1 || lower === 'pw') return 'PW';
+        if (lower.indexOf('gap') !== -1 || lower === 'gw' || lower === 'aw') return 'GW';
+        if (lower.indexOf('sand') !== -1 || lower === 'sw') return 'SW';
+        if (lower.indexOf('lob') !== -1 || lower === 'lw') return 'LW';
+
+        var degMatch = clean.match(/(\d{2})\s*°?/);
+        if (degMatch) return degMatch[1] + '°';
+
+        var woodMatch = clean.match(/^(\d)\s*w/i);
+        if (woodMatch) return woodMatch[1] + 'W';
+
+        var hyMatch = clean.match(/^(\d)\s*h/i);
+        if (hyMatch) return hyMatch[1] + 'H';
+
+        var ironMatch = clean.match(/^(\d)\s*i/i);
+        if (ironMatch) return ironMatch[1] + 'I';
+
+        return clean.replace(/[^a-zA-Z0-9]/g, '').slice(0, 3).toUpperCase() || 'CLB';
+      }
+
+      function defaultChokeOffset(baseYards) {
+        return Math.max(5, baseYards - 5);
+      }
+
+      function normalizeClub(raw, idx) {
+        var name = String((raw && raw.name) || ('Club ' + (idx + 1))).trim().slice(0, 24);
+        var full = clampInt(raw && (raw.full !== undefined ? raw.full : raw.yardage), 5, 450, 140);
+
+        var swingType = raw && raw.swingType;
+        if (swingType === 'full_34') {
+          swingType = 'iron34';
+        }
+        if (swingType !== 'full' && swingType !== 'iron34' && swingType !== 'wedge') {
+          if (raw && raw.isWedge) {
+            swingType = 'wedge';
+          } else if (/wedge|pw|gw|aw|sw|lw|\b50|\b52|\b54|\b56|\b58|\b60|\b62/i.test(name)) {
+            swingType = 'wedge';
+          } else if (/hybrid|hy|\b[3-9]\s*(i|iron)\b/i.test(name)) {
+            swingType = 'iron34';
+          } else {
+            swingType = 'full';
+          }
+        }
+
+        var club = {
+          id: (raw && raw.id) ? String(raw.id) : ('c_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 6)),
+          name: name,
+          swingType: swingType,
+          full: full
+        };
+
+        if (swingType === 'iron34') {
+          var defaultTq = Math.max(5, Math.round(full * 0.89));
+          var rawTq = raw && (raw.tq !== undefined ? raw.tq : raw.threeQuarter);
+          club.tq = clampInt(rawTq, 5, 420, defaultTq);
+        } else if (swingType === 'wedge') {
+          var wDefaultTq = Math.max(5, Math.round(full * 0.84));
+          var wDefaultHalf = Math.max(5, Math.round(full * 0.70));
+          var wRawTq = raw && (raw.tq !== undefined ? raw.tq : raw.threeQuarter);
+          var wRawHalf = raw && (raw.half !== undefined ? raw.half : raw.halfNormal);
+
+          var tqVal = clampInt(wRawTq, 5, 420, wDefaultTq);
+          var halfVal = clampInt(wRawHalf, 5, 420, wDefaultHalf);
+
+          var rawFullChoke = raw && (raw.fullChoke !== undefined ? raw.fullChoke : raw.full_choke);
+          var rawTqChoke = raw && (raw.tqChoke !== undefined ? raw.tqChoke : (raw.threeQuarterChoke !== undefined ? raw.threeQuarterChoke : raw.tq_choke));
+          var rawHalfChoke = raw && (raw.halfChoke !== undefined ? raw.halfChoke : raw.half_choke);
+
+          club.fullChoke = clampInt(rawFullChoke, 5, 420, defaultChokeOffset(full));
+          club.tq = tqVal;
+          club.tqChoke = clampInt(rawTqChoke, 5, 420, defaultChokeOffset(tqVal));
+          club.half = halfVal;
+          club.halfChoke = clampInt(rawHalfChoke, 5, 420, defaultChokeOffset(halfVal));
+        }
+
+        return club;
+      }
+
+      function cloneDefaultBag() {
+        var result = [];
+        for (var i = 0; i < DEFAULT_CLUBS.length; i++) {
+          result.push(normalizeClub(DEFAULT_CLUBS[i], i));
+        }
+        return result;
+      }
+
+      function loadInitialClubs() {
+        var saved = storageGet(STORAGE_KEY);
+        if (!saved) {
+          for (var k = 0; k < LEGACY_KEYS.length; k++) {
+            var legacy = storageGet(LEGACY_KEYS[k]);
+            if (legacy) {
+              saved = legacy;
+              break;
+            }
+          }
+        }
+        if (saved) {
+          try {
+            var parsed = JSON.parse(saved);
+            if (parsed && typeof parsed.length === 'number' && parsed.length > 0) {
+              var out = [];
+              for (var i = 0; i < parsed.length; i++) {
+                out.push(normalizeClub(parsed[i], i));
+              }
+              return out;
+            }
+          } catch (e) {
+            // Fall back to default bag
+          }
+        }
+        return cloneDefaultBag();
+      }
+
+      function persistClubs() {
+        try {
+          storageSet(STORAGE_KEY, JSON.stringify(appState.clubs));
+        } catch (e) {
+          // Memory state remains authoritative
+        }
+      }
+
+      function showToast(msg, isError) {
+        dom.toastText.textContent = msg;
+        if (isError) {
+          dom.toastBar.classList.add('error');
+        } else {
+          dom.toastBar.classList.remove('error');
+        }
+        dom.toastBar.classList.remove('hidden');
+        if (appState.toastTimer) clearTimeout(appState.toastTimer);
+        appState.toastTimer = setTimeout(function () {
+          dom.toastBar.classList.add('hidden');
+        }, 3600);
+      }
+
+      /* =====================================================================
+         5. 3-TIER RECOMMENDATION ENGINE & CADDIE LOOKUP VIEW
+         ===================================================================== */
+      function buildAllSwingCandidates() {
+        var candidates = [];
+
+        for (var i = 0; i < appState.clubs.length; i++) {
+          var club = appState.clubs[i];
+
+          candidates.push({
+            clubId: club.id,
+            bagIndex: i,
+            name: club.name,
+            swingType: club.swingType,
+            swingBadge: 'FULL SWING',
+            shortSwing: 'FULL',
+            gripType: 'normal',
+            gripBadge: 'NORMAL GRIP',
+            carry: club.full
+          });
+
+          if (club.swingType === 'iron34') {
+            candidates.push({
+              clubId: club.id,
+              bagIndex: i,
+              name: club.name,
+              swingType: club.swingType,
+              swingBadge: '3/4 SWING',
+              shortSwing: '3/4',
+              gripType: 'normal',
+              gripBadge: 'NORMAL GRIP',
+              carry: club.tq
+            });
+          } else if (club.swingType === 'wedge') {
+            candidates.push({
+              clubId: club.id,
+              bagIndex: i,
+              name: club.name,
+              swingType: club.swingType,
+              swingBadge: 'FULL SWING',
+              shortSwing: 'FULL',
+              gripType: 'choke',
+              gripBadge: 'CHOKE DOWN -1.5"',
+              carry: club.fullChoke
+            });
+
+            candidates.push({
+              clubId: club.id,
+              bagIndex: i,
+              name: club.name,
+              swingType: club.swingType,
+              swingBadge: '3/4 SWING',
+              shortSwing: '3/4',
+              gripType: 'normal',
+              gripBadge: 'NORMAL GRIP',
+              carry: club.tq
+            });
+
+            candidates.push({
+              clubId: club.id,
+              bagIndex: i,
+              name: club.name,
+              swingType: club.swingType,
+              swingBadge: '3/4 SWING',
+              shortSwing: '3/4',
+              gripType: 'choke',
+              gripBadge: 'CHOKE DOWN -1.5"',
+              carry: club.tqChoke
+            });
+
+            candidates.push({
+              clubId: club.id,
+              bagIndex: i,
+              name: club.name,
+              swingType: club.swingType,
+              swingBadge: '1/2 SWING',
+              shortSwing: '1/2',
+              gripType: 'normal',
+              gripBadge: 'NORMAL GRIP',
+              carry: club.half
+            });
+
+            candidates.push({
+              clubId: club.id,
+              bagIndex: i,
+              name: club.name,
+              swingType: club.swingType,
+              swingBadge: '1/2 SWING',
+              shortSwing: '1/2',
+              gripType: 'choke',
+              gripBadge: 'CHOKE DOWN -1.5"',
+              carry: club.halfChoke
+            });
+          }
+        }
+
+        candidates.sort(function (a, b) {
+          if (b.carry !== a.carry) return b.carry - a.carry;
+          return a.bagIndex - b.bagIndex;
+        });
+
+        return candidates;
+      }
+
+      function formatDelta(diff) {
+        if (diff === 0) return { text: 'Spot on', cls: 'delta-pill delta-spot' };
+        if (diff > 0) return { text: '+' + diff + ' yds long', cls: 'delta-pill delta-long' };
+        return { text: diff + ' yds short', cls: 'delta-pill delta-short' };
+      }
+
+      function getSwingBadgeClass(swingBadge) {
+        if (swingBadge === 'FULL SWING') return 'swing-badge full';
+        if (swingBadge === '1/2 SWING') return 'swing-badge half';
+        return 'swing-badge partial';
+      }
+
+      function findClosestCandidate(pool, targetYards) {
+        var best = pool[0];
+        var smallestGap = Math.abs(best.carry - targetYards);
+        for (var i = 1; i < pool.length; i++) {
+          var gap = Math.abs(pool[i].carry - targetYards);
+          if (gap < smallestGap) {
+            smallestGap = gap;
+            best = pool[i];
+          }
+        }
+        return best;
+      }
+
+      function isSameShot(a, b) {
+        return a.clubId === b.clubId && a.shortSwing === b.shortSwing && a.gripType === b.gripType;
+      }
+
+      function updateCaddieLookupView() {
+        var targetYards = clampInt(appState.pinYardage, 20, 350, 150);
+
+        if (appState.clubs.length === 0) {
+          dom.primaryCard.classList.add('hidden');
+          dom.secondaryCard.classList.add('hidden');
+          dom.tertiaryCard.classList.add('hidden');
+          dom.emptyBagCard.classList.remove('hidden');
+          return;
+        }
+
+        dom.primaryCard.classList.remove('hidden');
+        dom.emptyBagCard.classList.add('hidden');
+
+        var candidates = buildAllSwingCandidates();
+
+        // Filter Full Swing (Normal Grip) candidates across the bag
+        var fullCandidates = [];
+        var nonPutterFull = [];
+        for (var i = 0; i < candidates.length; i++) {
+          if (candidates[i].shortSwing === 'FULL' && candidates[i].gripType === 'normal') {
+            fullCandidates.push(candidates[i]);
+            if (!/putter/i.test(candidates[i].name)) {
+              nonPutterFull.push(candidates[i]);
+            }
+          }
+        }
+
+        var baselineFullPool = nonPutterFull.length > 0 ? nonPutterFull : fullCandidates;
+        var shortestFullCarry = baselineFullPool.length > 0
+          ? baselineFullPool[baselineFullPool.length - 1].carry
+          : 0;
+
+        // 1) Primary Recommendation: Full Swing First unless > 8 yards shorter than shortest full swing
+        var useFullSwingPrimary =
+          fullCandidates.length > 0 &&
+          (shortestFullCarry === 0 || targetYards >= shortestFullCarry - 8);
+
+        var primaryPool = useFullSwingPrimary ? fullCandidates : candidates;
+        var best = findClosestCandidate(primaryPool, targetYards);
+        var bestDeltaFmt = formatDelta(best.carry - targetYards);
+
+        dom.primaryMatchTag.textContent = useFullSwingPrimary ? 'Full Swing Match' : 'Wedge Matrix Match';
+        dom.primaryClubTitle.textContent = best.name;
+        dom.primarySwingBadge.textContent = best.swingBadge;
+        dom.primarySwingBadge.className = getSwingBadgeClass(best.swingBadge);
+        dom.primaryGripBadge.textContent = best.gripBadge;
+        dom.primaryGripBadge.className = best.gripType === 'choke' ? 'grip-badge choke' : 'grip-badge normal';
+        dom.primaryEmblemCode.textContent = getClubCode(best.name);
+        dom.primaryEmblemSub.textContent = best.gripType === 'choke' ? best.shortSwing + ' • CHK' : best.shortSwing;
+        dom.primaryCarryText.textContent = best.carry + ' yds';
+        dom.primaryDeltaPill.textContent = bestDeltaFmt.text;
+        dom.primaryDeltaPill.className = bestDeltaFmt.cls;
+
+        // 2) Next Best Option: Closest remaining shot across entire bag
+        var remainingForSecond = [];
+        for (var j = 0; j < candidates.length; j++) {
+          if (!isSameShot(candidates[j], best)) {
+            remainingForSecond.push(candidates[j]);
+          }
+        }
+
+        if (remainingForSecond.length === 0) {
+          dom.secondaryCard.classList.add('hidden');
+          dom.tertiaryCard.classList.add('hidden');
+          return;
+        }
+
+        dom.secondaryCard.classList.remove('hidden');
+        var alt = findClosestCandidate(remainingForSecond, targetYards);
+        var altDeltaFmt = formatDelta(alt.carry - targetYards);
+
+        dom.secondaryMatchTag.textContent =
+          alt.shortSwing === 'FULL' && alt.gripType === 'normal'
+            ? 'Full Swing Alt'
+            : 'Touch / Finesse Alt';
+        dom.secondaryClubTitle.textContent = alt.name;
+        dom.secondarySwingBadge.textContent = alt.swingBadge;
+        dom.secondarySwingBadge.className = getSwingBadgeClass(alt.swingBadge);
+        dom.secondaryGripBadge.textContent = alt.gripBadge;
+        dom.secondaryGripBadge.className = alt.gripType === 'choke' ? 'grip-badge choke' : 'grip-badge normal';
+        dom.secondaryEmblemCode.textContent = getClubCode(alt.name);
+        dom.secondaryEmblemSub.textContent = alt.gripType === 'choke' ? alt.shortSwing + ' • CHK' : alt.shortSwing;
+        dom.secondaryCarryText.textContent = alt.carry + ' yds';
+        dom.secondaryDeltaPill.textContent = altDeltaFmt.text;
+        dom.secondaryDeltaPill.className = altDeltaFmt.cls;
+
+        // 3) 3rd Option: 2nd closest remaining shot across entire bag
+        var remainingForThird = [];
+        for (var k = 0; k < remainingForSecond.length; k++) {
+          if (!isSameShot(remainingForSecond[k], alt)) {
+            remainingForThird.push(remainingForSecond[k]);
+          }
+        }
+
+        if (remainingForThird.length === 0) {
+          dom.tertiaryCard.classList.add('hidden');
+          return;
+        }
+
+        dom.tertiaryCard.classList.remove('hidden');
+        var third = findClosestCandidate(remainingForThird, targetYards);
+        var thirdDeltaFmt = formatDelta(third.carry - targetYards);
+
+        dom.tertiaryMatchTag.textContent =
+          third.shortSwing === 'FULL' && third.gripType === 'normal'
+            ? '#3 • Full Swing'
+            : '#3 • Touch / Finesse';
+        dom.tertiaryClubTitle.textContent = third.name;
+        dom.tertiarySwingBadge.textContent = third.swingBadge;
+        dom.tertiarySwingBadge.className = getSwingBadgeClass(third.swingBadge);
+        dom.tertiaryGripBadge.textContent = third.gripBadge;
+        dom.tertiaryGripBadge.className = third.gripType === 'choke' ? 'grip-badge choke' : 'grip-badge normal';
+        dom.tertiaryEmblemCode.textContent = getClubCode(third.name);
+        dom.tertiaryEmblemSub.textContent = third.gripType === 'choke' ? third.shortSwing + ' • CHK' : third.shortSwing;
+        dom.tertiaryCarryText.textContent = third.carry + ' yds';
+        dom.tertiaryDeltaPill.textContent = thirdDeltaFmt.text;
+        dom.tertiaryDeltaPill.className = thirdDeltaFmt.cls;
+      }
+
+      /* =====================================================================
+         6. MATRICES & EDITABLE BAG LIST RENDERING
+         ===================================================================== */
+      function renderMatrices() {
+        var wedges = [];
+        var irons = [];
+        for (var i = 0; i < appState.clubs.length; i++) {
+          if (appState.clubs[i].swingType === 'wedge') {
+            wedges.push(appState.clubs[i]);
+          } else if (appState.clubs[i].swingType === 'iron34') {
+            irons.push(appState.clubs[i]);
+          }
+        }
+
+        if (wedges.length === 0) {
+          dom.wedgeMatrixCard.classList.add('hidden');
+        } else {
+          dom.wedgeMatrixCard.classList.remove('hidden');
+          var wRows = [];
+          for (var w = 0; w < wedges.length; w++) {
+            var wc = wedges[w];
+            wRows.push(
+              '<tr class="matrix-row-btn" data-matrix-edit-id="' + escapeHtml(wc.id) + '" title="Tap to edit ' + escapeHtml(wc.name) + '">' +
+                '<td style="color:var(--text-primary);white-space:nowrap;padding-left:10px;">' + escapeHtml(wc.name) + '</td>' +
+                '<td style="text-align:center;">' +
+                  '<span class="pair-cell"><span class="val-norm">' + wc.full + '</span><span class="val-sep">/</span><span class="val-choke">' + wc.fullChoke + '</span></span>' +
+                '</td>' +
+                '<td style="text-align:center;">' +
+                  '<span class="pair-cell"><span class="val-norm">' + wc.tq + '</span><span class="val-sep">/</span><span class="val-choke">' + wc.tqChoke + '</span></span>' +
+                '</td>' +
+                '<td style="text-align:center;">' +
+                  '<span class="pair-cell"><span class="val-norm">' + wc.half + '</span><span class="val-sep">/</span><span class="val-choke">' + wc.halfChoke + '</span></span>' +
+                '</td>' +
+              '</tr>'
+            );
+          }
+          dom.wedgeMatrixTableBody.innerHTML = wRows.join('');
+        }
+
+        if (irons.length === 0) {
+          dom.ironMatrixCard.classList.add('hidden');
+        } else {
+          dom.ironMatrixCard.classList.remove('hidden');
+          var iRows = [];
+          for (var r = 0; r < irons.length; r++) {
+            var ic = irons[r];
+            iRows.push(
+              '<tr class="matrix-row-btn" data-matrix-edit-id="' + escapeHtml(ic.id) + '" title="Tap to edit ' + escapeHtml(ic.name) + '">' +
+                '<td style="color:var(--text-primary);padding-left:10px;">' + escapeHtml(ic.name) + '</td>' +
+                '<td style="text-align:center;color:#34D399;">' + ic.full + 'y</td>' +
+                '<td style="text-align:center;color:var(--sky-dark);">' + ic.tq + 'y</td>' +
+              '</tr>'
+            );
+          }
+          dom.ironMatrixTableBody.innerHTML = iRows.join('');
+        }
+      }
+
+      function renderBagList() {
+        var countStr = String(appState.clubs.length);
+        dom.bagCountLabel.textContent = countStr;
+        dom.navBagCount.textContent = countStr;
+
+        if (appState.clubs.length === 0) {
+          dom.bagList.innerHTML =
+            '<div class="card" style="text-align:center;color:var(--text-muted);font-weight:700;">' +
+              'Your bag is empty. Add a club above or tap Reset Defaults.' +
+            '</div>';
+          return;
+        }
+
+        var cardsHtml = [];
+        for (var idx = 0; idx < appState.clubs.length; idx++) {
+          var club = appState.clubs[idx];
+
+          if (appState.editingId === club.id) {
+            var isPartialOnly = club.swingType === 'iron34';
+            var isWedge = club.swingType === 'wedge';
+
+            cardsHtml.push(
+              '<div class="club-edit-card" data-club-id="' + escapeHtml(club.id) + '">' +
+                '<div class="grid-2">' +
+                  '<div>' +
+                    '<label class="mini-label">Club Name</label>' +
+                    '<input type="text" data-edit-field="name" value="' + escapeHtml(club.name) + '" maxlength="24" class="form-field" />' +
+                  '</div>' +
+                  '<div>' +
+                    '<label class="mini-label">Swing System</label>' +
+                    '<select data-edit-field="swingType" class="select-field">' +
+                      '<option value="full"' + (club.swingType === 'full' ? ' selected' : '') + '>Full Only</option>' +
+                      '<option value="iron34"' + (club.swingType === 'iron34' ? ' selected' : '') + '>Full + 3/4 (Irons/Hybrids)</option>' +
+                      '<option value="wedge"' + (club.swingType === 'wedge' ? ' selected' : '') + '>6-Shot Wedge Matrix (Full, 3/4 &amp; 1/2)</option>' +
+                    '</select>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div data-edit-full-only class="' + (isPartialOnly || isWedge ? 'hidden' : '') + '">' +
+                  '<label class="mini-label">Full Swing (Yds)</label>' +
+                  '<input type="number" inputmode="numeric" data-edit-field="fullSingle" min="5" max="450" value="' + club.full + '" class="form-field center" />' +
+                '</div>' +
+
+                '<div data-edit-partial-only class="grid-2 ' + (isPartialOnly ? '' : 'hidden') + '">' +
+                  '<div>' +
+                    '<label class="mini-label">Full Swing (Yds)</label>' +
+                    '<input type="number" inputmode="numeric" data-edit-field="fullPartial" min="5" max="450" value="' + club.full + '" class="form-field center" />' +
+                  '</div>' +
+                  '<div>' +
+                    '<label class="mini-label">3/4 Knockdown (Yds)</label>' +
+                    '<input type="number" inputmode="numeric" data-edit-field="tqPartial" min="5" max="420" value="' + (club.tq || Math.round(club.full * 0.89)) + '" class="form-field center" />' +
+                  '</div>' +
+                '</div>' +
+
+                '<div data-edit-wedge-grid class="stack-grid ' + (isWedge ? '' : 'hidden') + '">' +
+                  '<div class="grid-2">' +
+                    '<div>' +
+                      '<label class="mini-label">Full Swing — Normal (yds)</label>' +
+                      '<input type="number" inputmode="numeric" data-edit-field="fullWedge" min="5" max="450" value="' + club.full + '" class="form-field center" />' +
+                    '</div>' +
+                    '<div>' +
+                      '<label class="mini-label">Full Swing — Choke Down (yds)</label>' +
+                      '<input type="number" inputmode="numeric" data-edit-field="fullChoke" min="5" max="420" value="' + (club.fullChoke || defaultChokeOffset(club.full)) + '" class="form-field center" />' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="grid-2">' +
+                    '<div>' +
+                      '<label class="mini-label">3/4 Swing — Normal (yds)</label>' +
+                      '<input type="number" inputmode="numeric" data-edit-field="tqWedge" min="5" max="420" value="' + (club.tq || Math.round(club.full * 0.84)) + '" class="form-field center" />' +
+                    '</div>' +
+                    '<div>' +
+                      '<label class="mini-label">3/4 Swing — Choke Down (yds)</label>' +
+                      '<input type="number" inputmode="numeric" data-edit-field="tqChoke" min="5" max="420" value="' + (club.tqChoke || defaultChokeOffset(club.tq || Math.round(club.full * 0.84))) + '" class="form-field center" />' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="grid-2">' +
+                    '<div>' +
+                      '<label class="mini-label">1/2 Swing — Normal (yds)</label>' +
+                      '<input type="number" inputmode="numeric" data-edit-field="halfWedge" min="5" max="420" value="' + (club.half || Math.round(club.full * 0.70)) + '" class="form-field center" />' +
+                    '</div>' +
+                    '<div>' +
+                      '<label class="mini-label">1/2 Swing — Choke Down (yds)</label>' +
+                      '<input type="number" inputmode="numeric" data-edit-field="halfChoke" min="5" max="420" value="' + (club.halfChoke || defaultChokeOffset(club.half || Math.round(club.full * 0.70))) + '" class="form-field center" />' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="edit-footer">' +
+                  '<button type="button" data-action="delete" data-id="' + escapeHtml(club.id) + '" class="btn btn-danger">Remove</button>' +
+                  '<div style="display:flex;gap:8px;">' +
+                    '<button type="button" data-action="cancel" class="btn">Cancel</button>' +
+                    '<button type="button" data-action="save" data-id="' + escapeHtml(club.id) + '" class="btn btn-emerald">Save</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+            continue;
+          }
+
+          var pillsHtml = '<span class="y-pill full">Full ' + club.full + 'y</span>';
+          if (club.swingType === 'iron34') {
+            pillsHtml += '<span class="y-pill tq">3/4 ' + club.tq + 'y</span>';
+          } else if (club.swingType === 'wedge') {
+            pillsHtml =
+              '<span class="y-pill full">Full ' + club.full + '/' + club.fullChoke + 'y</span>' +
+              '<span class="y-pill tq">3/4 ' + club.tq + '/' + club.tqChoke + 'y</span>' +
+              '<span class="y-pill half">1/2 ' + club.half + '/' + club.halfChoke + 'y</span>';
+          }
+
+          cardsHtml.push(
+            '<div class="club-row-card">' +
+              '<div class="club-row-left">' +
+                '<div class="club-tag">' + escapeHtml(getClubCode(club.name)) + '</div>' +
+                '<div style="min-width:0;">' +
+                  '<div class="club-row-title">' + escapeHtml(club.name) + '</div>' +
+                  '<div class="pill-strip">' + pillsHtml + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="club-row-actions">' +
+                '<div class="order-col">' +
+                  '<button type="button" class="order-btn" data-action="move-up" data-idx="' + idx + '"' + (idx === 0 ? ' disabled' : '') + ' aria-label="Move Up">▲</button>' +
+                  '<button type="button" class="order-btn" data-action="move-down" data-idx="' + idx + '"' + (idx === appState.clubs.length - 1 ? ' disabled' : '') + ' aria-label="Move Down">▼</button>' +
+                '</div>' +
+                '<button type="button" class="btn" data-action="edit" data-id="' + escapeHtml(club.id) + '">Edit</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        dom.bagList.innerHTML = cardsHtml.join('');
+      }
+
+      function commitBagChange(toastMessage) {
+        persistClubs();
+        renderMatrices();
+        renderBagList();
+        updateCaddieLookupView();
+        if (toastMessage) showToast(toastMessage, false);
+      }
+
+      /* =====================================================================
+         7. EXCEL CSV EXPORT & IMPORT (8-COLUMN + LEGACY COMPATIBLE)
+         ===================================================================== */
+      function buildCsvString() {
+        var lines = ['Club,Type,Full,FullChoke,ThreeQuarter,ThreeQuarterChoke,Half,HalfChoke'];
+        for (var i = 0; i < appState.clubs.length; i++) {
+          var c = appState.clubs[i];
+          var safeName = '"' + String(c.name).replace(/"/g, '""') + '"';
+          var typeLabel =
+            c.swingType === 'wedge' ? 'Wedge' : c.swingType === 'iron34' ? 'Full+3/4' : 'Full';
+          var fullChokeVal = c.swingType === 'wedge' ? c.fullChoke : '';
+          var tqVal = c.swingType === 'wedge' || c.swingType === 'iron34' ? c.tq : '';
+          var tqChokeVal = c.swingType === 'wedge' ? c.tqChoke : '';
+          var halfVal = c.swingType === 'wedge' ? c.half : '';
+          var halfChokeVal = c.swingType === 'wedge' ? c.halfChoke : '';
+          lines.push(
+            [safeName, typeLabel, c.full, fullChokeVal, tqVal, tqChokeVal, halfVal, halfChokeVal].join(',')
+          );
+        }
+        return lines.join('\r\n');
+      }
+
+      function parseCsvRow(line) {
+        var result = [];
+        var current = '';
+        var inQuotes = false;
+        for (var i = 0; i < line.length; i++) {
+          var ch = line.charAt(i);
+          if (ch === '"') {
+            if (inQuotes && line.charAt(i + 1) === '"') {
+              current += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === ',' && !inQuotes) {
+            result.push(current.trim());
+            current = '';
+          } else {
+            current += ch;
+          }
+        }
+        result.push(current.trim());
+        return result;
+      }
+
+      function importFromCsvText(rawText) {
+        var cleaned = String(rawText || '').replace(/^\uFEFF/, '').trim();
+        if (!cleaned) {
+          showToast('CSV text is empty.', true);
+          return;
+        }
+
+        var rawLines = cleaned.split(/\r?\n/);
+        var lines = [];
+        for (var l = 0; l < rawLines.length; l++) {
+          if (rawLines[l].trim().length > 0) {
+            lines.push(rawLines[l]);
+          }
+        }
+
+        var parsedClubs = [];
+        for (var i = 0; i < lines.length; i++) {
+          var cols = parseCsvRow(lines[i]);
+          if (cols.length < 2) continue;
+          if (i === 0 && /^club$/i.test(cols[0])) continue;
+
+          var name = cols[0].slice(0, 24);
+          if (!name) continue;
+
+          if (cols.length === 2 && !isNaN(parseInt(cols[1], 10))) {
+            parsedClubs.push(normalizeClub({ name: name, full: parseInt(cols[1], 10) }, parsedClubs.length));
+            continue;
+          }
+
+          var typeRaw = (cols[1] || '').toLowerCase();
+          var fullVal = parseInt(cols[2], 10);
+          if (isNaN(fullVal) || fullVal < 5) continue;
+
+          var swingType = 'full';
+          if (typeRaw.indexOf('wedge') !== -1) {
+            swingType = 'wedge';
+          } else if (
+            typeRaw.indexOf('3/4') !== -1 ||
+            typeRaw.indexOf('partial') !== -1 ||
+            typeRaw.indexOf('iron34') !== -1
+          ) {
+            swingType = 'iron34';
+          } else if (cols.length >= 6 && !isNaN(parseInt(cols[6], 10))) {
+            swingType = 'wedge';
+          } else if (cols.length >= 5 && !isNaN(parseInt(cols[4], 10))) {
+            swingType = 'wedge';
+          } else if (cols.length >= 4 && !isNaN(parseInt(cols[3], 10))) {
+            swingType = 'iron34';
+          }
+
+          var rawObj = { name: name, swingType: swingType, full: fullVal };
+          var isEightCol =
+            cols.length >= 6 ||
+            (swingType === 'wedge' &&
+              cols.length >= 4 &&
+              !isNaN(parseInt(cols[3], 10)) &&
+              !isNaN(parseInt(cols[4], 10)));
+
+          if (swingType === 'wedge') {
+            if (isEightCol) {
+              var fc = parseInt(cols[3], 10);
+              var tq = parseInt(cols[4], 10);
+              var tqc = parseInt(cols[5], 10);
+              var hf = parseInt(cols[6], 10);
+              var hfc = parseInt(cols[7], 10);
+              if (!isNaN(fc) && fc >= 5) rawObj.fullChoke = fc;
+              if (!isNaN(tq) && tq >= 5) rawObj.tq = tq;
+              if (!isNaN(tqc) && tqc >= 5) rawObj.tqChoke = tqc;
+              if (!isNaN(hf) && hf >= 5) rawObj.half = hf;
+              if (!isNaN(hfc) && hfc >= 5) rawObj.halfChoke = hfc;
+            } else {
+              var legacyTq = parseInt(cols[3], 10);
+              var legacyHalf = parseInt(cols[4], 10);
+              if (!isNaN(legacyTq) && legacyTq >= 5) rawObj.tq = legacyTq;
+              if (!isNaN(legacyHalf) && legacyHalf >= 5) rawObj.half = legacyHalf;
+            }
+          } else if (swingType === 'iron34') {
+            var tqCol = parseInt(cols[4], 10);
+            var fallbackTqCol = parseInt(cols[3], 10);
+            if (!isNaN(tqCol) && tqCol >= 5) {
+              rawObj.tq = tqCol;
+            } else if (!isNaN(fallbackTqCol) && fallbackTqCol >= 5) {
+              rawObj.tq = fallbackTqCol;
+            }
+          }
+
+          parsedClubs.push(normalizeClub(rawObj, parsedClubs.length));
+        }
+
+        if (parsedClubs.length === 0) {
+          showToast('No valid club rows found in CSV.', true);
+          return;
+        }
+
+        appState.clubs = parsedClubs;
+        appState.editingId = null;
+        dom.csvDrawer.classList.add('hidden');
+        commitBagChange('Imported ' + parsedClubs.length + ' clubs from CSV');
+      }
+
+      /* =====================================================================
+         8. VIEW ACTIONS & DOCUMENT-LEVEL DELEGATED EVENT LISTENERS
+         ===================================================================== */
+      function switchTab(tab) {
+        appState.activeTab = tab;
+        var isLookup = tab === 'lookup';
+        dom.viewLookup.classList.toggle('hidden', !isLookup);
+        dom.viewBag.classList.toggle('hidden', isLookup);
+        dom.tabLookupBtn.classList.toggle('active', isLookup);
+        dom.tabBagBtn.classList.toggle('active', !isLookup);
+        dom.tabLookupBtn.setAttribute('aria-pressed', String(isLookup));
+        dom.tabBagBtn.setAttribute('aria-pressed', String(!isLookup));
+      }
+
+      function setPinYardage(newVal) {
+        appState.pinYardage = clampInt(newVal, 20, 350, 150);
+        dom.pinYardageInput.value = String(appState.pinYardage);
+        dom.pinYardageSlider.value = String(appState.pinYardage);
+        updateCaddieLookupView();
+      }
+
+      function openClubInlineEditor(clubId) {
+        if (!clubId) return;
+        appState.editingId = clubId;
+        renderBagList();
+        var cards = dom.bagList.querySelectorAll('.club-edit-card');
+        for (var i = 0; i < cards.length; i++) {
+          if (cards[i].getAttribute('data-club-id') === clubId && typeof cards[i].scrollIntoView === 'function') {
+            cards[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            break;
+          }
+        }
+      }
+
+      function handleAddClub() {
+        var name = dom.addClubName.value.trim();
+        var swingType = dom.addSwingType.value;
+        var fullVal = parseInt(dom.addFullYards.value, 10);
+
+        if (!name) {
+          showToast('Enter a club name first.', true);
+          dom.addClubName.focus();
+          return;
+        }
+        if (isNaN(fullVal) || fullVal < 5 || fullVal > 450) {
+          showToast('Enter a valid full swing yardage (5–450).', true);
+          dom.addFullYards.focus();
+          return;
+        }
+
+        var rawClub = {
+          id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          name: name,
+          swingType: swingType,
+          full: fullVal
+        };
+
+        if (swingType === 'iron34') {
+          var pTq = parseInt(dom.addPartialTqYards.value, 10);
+          if (!isNaN(pTq) && pTq >= 5) rawClub.tq = pTq;
+        } else if (swingType === 'wedge') {
+          var fc = parseInt(dom.addFullChokeYards.value, 10);
+          var wtq = parseInt(dom.addWedgeTqYards.value, 10);
+          var wtqc = parseInt(dom.addWedgeTqChokeYards.value, 10);
+          var wh = parseInt(dom.addHalfYards.value, 10);
+          var whc = parseInt(dom.addHalfChokeYards.value, 10);
+          if (!isNaN(fc) && fc >= 5) rawClub.fullChoke = fc;
+          if (!isNaN(wtq) && wtq >= 5) rawClub.tq = wtq;
+          if (!isNaN(wtqc) && wtqc >= 5) rawClub.tqChoke = wtqc;
+          if (!isNaN(wh) && wh >= 5) rawClub.half = wh;
+          if (!isNaN(whc) && whc >= 5) rawClub.halfChoke = whc;
+        }
+
+        appState.clubs.push(normalizeClub(rawClub, appState.clubs.length));
+        dom.addClubName.value = '';
+        dom.addFullYards.value = '';
+        dom.addPartialTqYards.value = '';
+        dom.addFullChokeYards.value = '';
+        dom.addWedgeTqYards.value = '';
+        dom.addWedgeTqChokeYards.value = '';
+        dom.addHalfYards.value = '';
+        dom.addHalfChokeYards.value = '';
+        commitBagChange('Added ' + name + ' to your bag');
+      }
+
+      function handleSaveClubEdit(card, id) {
+        if (!card || !id) return;
+        var nameInput = card.querySelector('[data-edit-field="name"]');
+        var typeSelect = card.querySelector('[data-edit-field="swingType"]');
+        var nameVal = (nameInput && nameInput.value ? nameInput.value : '').trim();
+        var typeVal = typeSelect ? typeSelect.value : 'full';
+
+        if (!nameVal) {
+          showToast('Club name cannot be empty.', true);
+          return;
+        }
+
+        var rawUpdated = {
+          id: id,
+          name: nameVal,
+          swingType: typeVal
+        };
+
+        if (typeVal === 'full') {
+          var fSingle = parseInt(card.querySelector('[data-edit-field="fullSingle"]').value, 10);
+          if (isNaN(fSingle) || fSingle < 5 || fSingle > 450) {
+            showToast('Enter a valid full swing yardage (5–450).', true);
+            return;
+          }
+          rawUpdated.full = fSingle;
+        } else if (typeVal === 'iron34') {
+          var fPart = parseInt(card.querySelector('[data-edit-field="fullPartial"]').value, 10);
+          var tqPart = parseInt(card.querySelector('[data-edit-field="tqPartial"]').value, 10);
+          if (isNaN(fPart) || fPart < 5 || fPart > 450) {
+            showToast('Enter a valid full swing yardage (5–450).', true);
+            return;
+          }
+          rawUpdated.full = fPart;
+          if (!isNaN(tqPart) && tqPart >= 5) rawUpdated.tq = tqPart;
+        } else if (typeVal === 'wedge') {
+          var fWedge = parseInt(card.querySelector('[data-edit-field="fullWedge"]').value, 10);
+          var fChoke = parseInt(card.querySelector('[data-edit-field="fullChoke"]').value, 10);
+          var tqWedge = parseInt(card.querySelector('[data-edit-field="tqWedge"]').value, 10);
+          var tqChoke = parseInt(card.querySelector('[data-edit-field="tqChoke"]').value, 10);
+          var hWedge = parseInt(card.querySelector('[data-edit-field="halfWedge"]').value, 10);
+          var hChoke = parseInt(card.querySelector('[data-edit-field="halfChoke"]').value, 10);
+
+          if (isNaN(fWedge) || fWedge < 5 || fWedge > 450) {
+            showToast('Enter a valid Full (Normal) yardage (5–450).', true);
+            return;
+          }
+          rawUpdated.full = fWedge;
+          if (!isNaN(fChoke) && fChoke >= 5) rawUpdated.fullChoke = fChoke;
+          if (!isNaN(tqWedge) && tqWedge >= 5) rawUpdated.tq = tqWedge;
+          if (!isNaN(tqChoke) && tqChoke >= 5) rawUpdated.tqChoke = tqChoke;
+          if (!isNaN(hWedge) && hWedge >= 5) rawUpdated.half = hWedge;
+          if (!isNaN(hChoke) && hChoke >= 5) rawUpdated.halfChoke = hChoke;
+        }
+
+        for (var i = 0; i < appState.clubs.length; i++) {
+          if (appState.clubs[i].id === id) {
+            appState.clubs[i] = normalizeClub(rawUpdated, i);
+            break;
+          }
+        }
+        appState.editingId = null;
+        commitBagChange('Saved ' + nameVal);
+      }
+
+      function bindDelegatedEvents() {
+        document.addEventListener('click', function (e) {
+          var target = e.target;
+
+          // Navigation tabs
+          var navEl = findParentWithAttr(target, 'data-nav-tab');
+          if (navEl) {
+            switchTab(navEl.getAttribute('data-nav-tab'));
+            return;
+          }
+
+          // Yardage step buttons (-5, -1, +1, +5)
+          var stepEl = findParentWithAttr(target, 'data-step');
+          if (stepEl) {
+            var delta = parseInt(stepEl.getAttribute('data-step'), 10);
+            if (!isNaN(delta)) {
+              setPinYardage(appState.pinYardage + delta);
+            }
+            return;
+          }
+
+          // Matrix table row quick-edit
+          var matrixRow = findParentWithAttr(target, 'data-matrix-edit-id');
+          if (matrixRow) {
+            openClubInlineEditor(matrixRow.getAttribute('data-matrix-edit-id'));
+            return;
+          }
+
+          // Action buttons
+          var actionEl = findParentWithAttr(target, 'data-action');
+          if (!actionEl) return;
+
+          var action = actionEl.getAttribute('data-action');
+          var id = actionEl.getAttribute('data-id');
+
+          if (action === 'dismiss-toast') {
+            dom.toastBar.classList.add('hidden');
+            return;
+          }
+
+          if (action === 'toggle-wedge-matrix') {
+            appState.wedgeMatrixOpen = !appState.wedgeMatrixOpen;
+            dom.wedgeMatrixWrap.classList.toggle('hidden', !appState.wedgeMatrixOpen);
+            dom.wedgeMatrixChevron.textContent = appState.wedgeMatrixOpen ? 'Hide ▲' : 'Show ▼';
+            dom.wedgeMatrixToggleBtn.setAttribute('aria-expanded', String(appState.wedgeMatrixOpen));
+            return;
+          }
+
+          if (action === 'toggle-iron-matrix') {
+            appState.ironMatrixOpen = !appState.ironMatrixOpen;
+            dom.ironMatrixWrap.classList.toggle('hidden', !appState.ironMatrixOpen);
+            dom.ironMatrixChevron.textContent = appState.ironMatrixOpen ? 'Hide ▲' : 'Show ▼';
+            dom.ironMatrixToggleBtn.setAttribute('aria-expanded', String(appState.ironMatrixOpen));
+            return;
+          }
+
+          if (action === 'add-club') {
+            handleAddClub();
+            return;
+          }
+
+          if (action === 'sort-bag') {
+            appState.clubs.sort(function (a, b) {
+              return b.full - a.full;
+            });
+            commitBagChange('Sorted bag longest to shortest');
+            return;
+          }
+
+          if (action === 'reset-bag') {
+            if (!appState.resetArmed) {
+              appState.resetArmed = true;
+              dom.resetBagBtn.textContent = 'Confirm Reset?';
+              dom.resetBagBtn.classList.add('armed');
+              if (appState.resetTimer) clearTimeout(appState.resetTimer);
+              appState.resetTimer = setTimeout(function () {
+                appState.resetArmed = false;
+                dom.resetBagBtn.textContent = 'Reset Defaults';
+                dom.resetBagBtn.classList.remove('armed');
+              }, 3500);
+              return;
+            }
+
+            if (appState.resetTimer) clearTimeout(appState.resetTimer);
+            appState.resetArmed = false;
+            dom.resetBagBtn.textContent = 'Reset Defaults';
+            dom.resetBagBtn.classList.remove('armed');
+            appState.clubs = cloneDefaultBag();
+            appState.editingId = null;
+            commitBagChange('Restored default 14-club bag & 6-Shot Wedge Matrix');
+            return;
+          }
+
+          if (action === 'export-csv') {
+            var csvContent = buildCsvString();
+            dom.csvDrawerTitle.textContent = 'Exported Excel CSV (Ready to Copy or Download)';
+            dom.csvTextarea.value = csvContent;
+            dom.csvDrawer.classList.remove('hidden');
+
+            try {
+              var blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+              var url = URL.createObjectURL(blob);
+              var a = document.createElement('a');
+              a.href = url;
+              a.download = 'caddiepro-bag.csv';
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(function () {
+                URL.revokeObjectURL(url);
+              }, 1000);
+              showToast('Exported caddiepro-bag.csv for Excel');
+            } catch (err) {
+              showToast('CSV ready below—tap Copy CSV');
+            }
+            return;
+          }
+
+          if (action === 'import-csv') {
+            dom.csvDrawerTitle.textContent = 'Import Excel CSV (Paste Rows or Choose File)';
+            dom.csvDrawer.classList.remove('hidden');
+            try {
+              dom.csvFileInput.value = '';
+              dom.csvFileInput.click();
+            } catch (err) {
+              // Inline paste drawer stays visible in sandboxed previews
+            }
+            return;
+          }
+
+          if (action === 'close-csv') {
+            dom.csvDrawer.classList.add('hidden');
+            return;
+          }
+
+          if (action === 'copy-csv') {
+            dom.csvTextarea.focus();
+            dom.csvTextarea.select();
+            try {
+              var ok = document.execCommand('copy');
+              showToast(ok ? 'CSV copied to clipboard!' : 'Press Ctrl/Cmd+C to copy CSV', !ok);
+            } catch (err) {
+              showToast('Press Ctrl/Cmd+C to copy CSV');
+            }
+            return;
+          }
+
+          if (action === 'apply-csv') {
+            importFromCsvText(dom.csvTextarea.value);
+            return;
+          }
+
+          if (action === 'edit') {
+            appState.editingId = id;
+            renderBagList();
+            return;
+          }
+
+          if (action === 'cancel') {
+            appState.editingId = null;
+            renderBagList();
+            return;
+          }
+
+          if (action === 'delete') {
+            var removedName = 'club';
+            var nextClubs = [];
+            for (var d = 0; d < appState.clubs.length; d++) {
+              if (appState.clubs[d].id === id) {
+                removedName = appState.clubs[d].name;
+              } else {
+                nextClubs.push(appState.clubs[d]);
+              }
+            }
+            appState.clubs = nextClubs;
+            appState.editingId = null;
+            commitBagChange('Removed ' + removedName);
+            return;
+          }
+
+          if (action === 'save') {
+            var editCard = findParentWithClass(actionEl, 'club-edit-card');
+            handleSaveClubEdit(editCard, id);
+            return;
+          }
+
+          if (action === 'move-up' || action === 'move-down') {
+            var pos = parseInt(actionEl.getAttribute('data-idx'), 10);
+            var swapWith = action === 'move-up' ? pos - 1 : pos + 1;
+            if (!isNaN(pos) && pos >= 0 && swapWith >= 0 && swapWith < appState.clubs.length) {
+              var temp = appState.clubs[pos];
+              appState.clubs[pos] = appState.clubs[swapWith];
+              appState.clubs[swapWith] = temp;
+              commitBagChange();
+            }
+          }
+        });
+
+        // Delegated input events for yardage input & slider
+        document.addEventListener('input', function (e) {
+          var target = e.target;
+          if (target === dom.pinYardageInput) {
+            var raw = parseInt(dom.pinYardageInput.value, 10);
+            if (!isNaN(raw)) {
+              appState.pinYardage = clampInt(raw, 20, 350, 150);
+              dom.pinYardageSlider.value = String(appState.pinYardage);
+              updateCaddieLookupView();
+            }
+          } else if (target === dom.pinYardageSlider) {
+            setPinYardage(dom.pinYardageSlider.value);
+          }
+        });
+
+        // Normalize yardage input on blur
+        dom.pinYardageInput.addEventListener('blur', function () {
+          setPinYardage(dom.pinYardageInput.value);
+        });
+
+        // Delegated change events for Swing System dropdowns & CSV file picker
+        document.addEventListener('change', function (e) {
+          var target = e.target;
+
+          if (target === dom.addSwingType) {
+            var val = dom.addSwingType.value;
+            dom.addPartialOnlyWrap.classList.toggle('hidden', val !== 'iron34');
+            dom.addWedgeMatrixWrap.classList.toggle('hidden', val !== 'wedge');
+            return;
+          }
+
+          if (target.getAttribute && target.getAttribute('data-edit-field') === 'swingType') {
+            var card = findParentWithClass(target, 'club-edit-card');
+            if (!card) return;
+            var editVal = target.value;
+            var fullOnlyEl = card.querySelector('[data-edit-full-only]');
+            var partialOnlyEl = card.querySelector('[data-edit-partial-only]');
+            var wedgeGridEl = card.querySelector('[data-edit-wedge-grid]');
+
+            if (fullOnlyEl) fullOnlyEl.classList.toggle('hidden', editVal !== 'full');
+            if (partialOnlyEl) partialOnlyEl.classList.toggle('hidden', editVal !== 'iron34');
+            if (wedgeGridEl) wedgeGridEl.classList.toggle('hidden', editVal !== 'wedge');
+            return;
+          }
+
+          if (target === dom.csvFileInput) {
+            var file = dom.csvFileInput.files && dom.csvFileInput.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+              var text = ev.target && ev.target.result ? String(ev.target.result) : '';
+              dom.csvTextarea.value = text;
+              importFromCsvText(text);
+            };
+            reader.onerror = function () {
+              showToast('Could not read file—paste CSV text below instead.', true);
+            };
+            reader.readAsText(file);
+          }
+        });
+      }
+
+      /* =====================================================================
+         9. SYNCHRONOUS FRAME-1 INITIALIZATION
+         ===================================================================== */
+      appState.clubs = loadInitialClubs();
+      bindDelegatedEvents();
+      renderMatrices();
+      renderBagList();
+      updateCaddieLookupView();
+    })();
+  </script>
+</body>
+</html>
